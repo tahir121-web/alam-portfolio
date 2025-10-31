@@ -3,11 +3,15 @@ import React, { useState, useRef, useEffect } from 'react';
 let GoogleGenerativeAI;
 let geminiAvailable = false;
 
+// Try to import the Google Generative AI SDK
 try {
   ({ GoogleGenerativeAI } = require("@google/generative-ai"));
   geminiAvailable = true;
 } catch (e) {
   console.warn("Google Generative AI SDK not available:", e);
+  // Set a fallback to prevent build errors
+  GoogleGenerativeAI = null;
+  geminiAvailable = false;
 }
 
 const ChatBot = () => {
@@ -120,7 +124,7 @@ const ChatBot = () => {
       If asked about topics outside of digital marketing, politely redirect to your areas of expertise.
       Keep responses professional and focused on how Muhammad Tahir can help businesses with their digital marketing needs.`;
       
-      const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+      const model = genAI.getGenerativeModel({ model: "gemini-1.0-pro" });
       
       // Format conversation history for the model
       const chatHistory = messages.map(msg => ({
