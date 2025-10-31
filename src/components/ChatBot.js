@@ -1,5 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { GoogleGenerativeAI } from "@google/generative-ai";
+
+let GoogleGenerativeAI;
+let geminiAvailable = false;
+
+try {
+  ({ GoogleGenerativeAI } = require("@google/generative-ai"));
+  geminiAvailable = true;
+} catch (e) {
+  console.warn("Google Generative AI SDK not available:", e);
+}
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,6 +22,7 @@ const ChatBot = () => {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
+  const [shouldShowChatBot, setShouldShowChatBot] = useState(false);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -21,6 +31,29 @@ const ChatBot = () => {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  useEffect(() => {
+    // Check if Gemini is available and API key is present
+    const apiKey = process.env.REACT_APP_GEMINI_API_KEY;
+    const nodeEnv = process.env.NODE_ENV;
+    
+    console.log("Environment:", nodeEnv); // Debug log
+    console.log("API Key present:", !!apiKey); // Debug log
+    console.log("API Key value:", apiKey ? "Set (hidden for security)" : "Not set"); // Debug log
+    
+    if (geminiAvailable && apiKey) {
+      setShouldShowChatBot(true);
+    } else if (geminiAvailable && !apiKey) {
+      console.warn("Gemini is available but API key is missing. Chatbot will not be shown.");
+    } else if (!geminiAvailable) {
+      console.warn("Gemini SDK is not available. Chatbot will not be shown.");
+    }
+  }, []);
+
+  // Don't render if we shouldn't show the chatbot
+  if (!shouldShowChatBot) {
+    return null;
+  }
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
@@ -45,19 +78,30 @@ const ChatBot = () => {
     setInputValue('');
     setIsLoading(true);
 
+    // Check if Gemini AI is available
+    if (!geminiAvailable) {
+      const errorMessage = {
+        id: messages.length + 2,
+        text: "Sorry, the AI assistant is currently unavailable. Please try again later.",
+        sender: 'bot'
+      };
+      setMessages(prev => [...prev, errorMessage]);
+      setIsLoading(false);
+      return;
+    }
+
     try {
-      // Initialize Gemini AI with API key (you'll need to add your API key)
-      const API_KEY = process.env.REACT_APP_GEMINI_API_KEY || 'YOUR_GEMINI_API_KEY_HERE';
+      // Initialize Gemini AI with API key
+      const API_KEY = process.env.REACT_APP_GEMINI_API_KEY;
       
-      // Debug: Log the API key (first 5 characters only for security)
-      console.log('API Key (first 5 chars):', API_KEY.substring(0, 5));
+      console.log("API Key present:", !!API_KEY); // Debug log
       
-      if (!API_KEY || API_KEY === 'YOUR_GEMINI_API_KEY_HERE') {
-        throw new Error('API key is missing or not properly configured');
+      if (!API_KEY) {
+        throw new Error('API key is missing. Please check environment configuration.');
       }
       
+      // Test if the API key is valid by attempting to initialize the model
       const genAI = new GoogleGenerativeAI(API_KEY);
-      const model = genAI.getGenerativeModel({ model: "gemini-pro" });
       
       // Prepare context for the AI
       const context = `You are a professional digital marketing assistant for Muhammad Tahir, also known as TahirDevs. 
@@ -75,6 +119,8 @@ const ChatBot = () => {
       Do not make up information that isn't provided above.
       If asked about topics outside of digital marketing, politely redirect to your areas of expertise.
       Keep responses professional and focused on how Muhammad Tahir can help businesses with their digital marketing needs.`;
+      
+      const model = genAI.getGenerativeModel({ model: "gemini-pro" });
       
       // Format conversation history for the model
       const chatHistory = messages.map(msg => ({
@@ -114,9 +160,18 @@ const ChatBot = () => {
       setIsLoading(false);
     } catch (error) {
       console.error("Error with Gemini API:", error);
+      let errorMessageText = "Sorry, I'm having trouble connecting. Please try again later.";
+      
+      // Provide more specific error messages
+      if (error.message && error.message.includes("API_KEY")) {
+        errorMessageText = "The API key appears to be invalid or unauthorized. Please check the key configuration.";
+      } else if (error.message) {
+        errorMessageText = `Sorry, I encountered an error: ${error.message}`;
+      }
+      
       const errorMessage = {
         id: messages.length + 2,
-        text: `Sorry, I'm having trouble connecting: ${error.message || 'Unknown error'}. Please try again later.`,
+        text: errorMessageText,
         sender: 'bot'
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -135,7 +190,7 @@ const ChatBot = () => {
               onClick={toggleChat}
               className="text-gray-400 hover:text-white transition-colors"
             >
-              ✕
+              &#x2715;
             </button>
           </div>
           

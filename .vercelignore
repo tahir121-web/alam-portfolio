@@ -1,0 +1,6 @@
+# Dependencies might be ignored if not properly handled
+# But we want to make sure Vercel installs all dependencies
+# So we'll keep this file minimal
+
+# Add any files that should be ignored during Vercel deployment
+# But don't include node_modules here as Vercel needs to install dependencies

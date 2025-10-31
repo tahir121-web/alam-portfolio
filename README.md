@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# Chatbot Integration with Gemini API
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Setup Instructions
 
-## Available Scripts
+To enable the chatbot functionality, you need to set up a Gemini API key from Google AI Studio:
 
-In the project directory, you can run:
+1. Go to [Google AI Studio](https://aistudio.google.com/)
+2. Create a new API key
+3. Copy the API key
+4. Replace `YOUR_GEMINI_API_KEY_HERE` in the `.env` file with your actual API key:
 
-### `npm start`
+```
+REACT_APP_GEMINI_API_KEY=your_actual_api_key_here
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## How the Chatbot Works
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The chatbot is integrated into the portfolio as a floating element in the bottom-right corner. It uses the Gemini Pro model to provide responses about Muhammad Tahir's digital marketing services, including:
 
-### `npm test`
+- Content Strategy and Creation
+- SEO Optimization
+- Link Building
+- Digital Marketing
+- Analytics & Reporting
+- Experience with premium websites like Forbes.com
+- Collaborations with RTEETECH and Awisee.com
+- Role as Founder & CEO of MA Digital Marketing Agency
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Features
 
-### `npm run build`
+- Non-intrusive design that doesn't affect the existing portfolio layout
+- Toggle functionality to show/hide the chatbot
+- Responsive design that works on all screen sizes
+- Professional styling that matches the portfolio's color scheme
+- Loading indicators during API requests
+- Error handling for API connectivity issues
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Customization
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+You can customize the chatbot's behavior by modifying the `src/components/ChatBot.js` file:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Adjust the positioning by modifying the CSS classes in the main container div
+- Change the welcome message by editing the initial message in the messages state
+- Modify the context prompt to change how the AI responds
+- Adjust the styling by modifying the CSS classes
 
-### `npm run eject`
+## Deployment
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The chatbot will work with any standard React deployment process. The .env file with your API key should not be committed to version control (it's already in .gitignore).
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Vercel Deployment
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+This project includes specific configuration files for Vercel deployment:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- `vercel.json`: Contains build configuration to ensure proper dependency installation
+- `.vercelignore`: Specifies files to ignore during Vercel deployment
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+When deploying to Vercel, make sure to add your `REACT_APP_GEMINI_API_KEY` as an environment variable in your Vercel project settings.
