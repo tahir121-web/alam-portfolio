@@ -26,7 +26,7 @@ const ChatBot = () => {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
-  const [shouldShowChatBot, setShouldShowChatBot] = useState(false);
+  const [shouldShowChatBot, setShouldShowChatBot] = useState(true); // Always show chatbot, but disable functionality if API key is missing
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -43,21 +43,13 @@ const ChatBot = () => {
     
     console.log("Environment:", nodeEnv); // Debug log
     console.log("API Key present:", !!apiKey); // Debug log
-    console.log("API Key value:", apiKey ? "Set (hidden for security)" : "Not set"); // Debug log
     
-    if (geminiAvailable && apiKey) {
-      setShouldShowChatBot(true);
-    } else if (geminiAvailable && !apiKey) {
-      console.warn("Gemini is available but API key is missing. Chatbot will not be shown.");
-    } else if (!geminiAvailable) {
-      console.warn("Gemini SDK is not available. Chatbot will not be shown.");
+    if (!geminiAvailable) {
+      console.warn("Gemini SDK is not available. Chatbot will have limited functionality.");
+    } else if (!apiKey) {
+      console.warn("API key is missing. Chatbot will have limited functionality.");
     }
   }, []);
-
-  // Don't render if we shouldn't show the chatbot
-  if (!shouldShowChatBot) {
-    return null;
-  }
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
@@ -82,11 +74,12 @@ const ChatBot = () => {
     setInputValue('');
     setIsLoading(true);
 
-    // Check if Gemini AI is available
-    if (!geminiAvailable) {
+    // Check if Gemini AI is available and API key is present
+    const apiKey = process.env.REACT_APP_GEMINI_API_KEY;
+    if (!geminiAvailable || !apiKey) {
       const errorMessage = {
         id: messages.length + 2,
-        text: "Sorry, the AI assistant is currently unavailable. Please try again later.",
+        text: "Sorry, the AI assistant is currently unavailable. Please contact Muhammad Tahir directly.",
         sender: 'bot'
       };
       setMessages(prev => [...prev, errorMessage]);
@@ -96,16 +89,14 @@ const ChatBot = () => {
 
     try {
       // Initialize Gemini AI with API key
-      const API_KEY = process.env.REACT_APP_GEMINI_API_KEY;
+      console.log("API Key present:", !!apiKey); // Debug log
       
-      console.log("API Key present:", !!API_KEY); // Debug log
-      
-      if (!API_KEY) {
+      if (!apiKey) {
         throw new Error('API key is missing. Please check environment configuration.');
       }
       
       // Test if the API key is valid by attempting to initialize the model
-      const genAI = new GoogleGenerativeAI(API_KEY);
+      const genAI = new GoogleGenerativeAI(apiKey);
       
       // Prepare context for the AI
       const context = `You are a professional digital marketing assistant for Muhammad Tahir, also known as TahirDevs. 
