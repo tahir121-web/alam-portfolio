@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import ReactMarkdown from 'react-markdown'; // Import ReactMarkdown for better Markdown rendering
 
 let GoogleGenerativeAI;
 let geminiAvailable = false;
@@ -204,7 +205,8 @@ const ChatBot = () => {
                       : 'bg-[#2d3035] text-gray-200 rounded-bl-none'
                   }`}
                 >
-                  {message.text}
+                  {/* Use ReactMarkdown to render Markdown content from Gemini API */}
+                  <ReactMarkdown>{message.text}</ReactMarkdown>
                 </div>
               </div>
             ))}
