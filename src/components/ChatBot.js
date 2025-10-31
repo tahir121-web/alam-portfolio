@@ -124,7 +124,8 @@ const ChatBot = () => {
       If asked about topics outside of digital marketing, politely redirect to your areas of expertise.
       Keep responses professional and focused on how Muhammad Tahir can help businesses with their digital marketing needs.`;
       
-      const model = genAI.getGenerativeModel({ model: "gemini-1.0-pro" });
+      // Use the correct model name for Gemini API v1beta
+      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
       
       // Format conversation history for the model
       const chatHistory = messages.map(msg => ({
