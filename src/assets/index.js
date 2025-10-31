@@ -9,9 +9,10 @@ import quote from "./images/testmonial/quote.png";
 // import bannerImg from "./images/bannerImg.png";
 
 // Use profile.jpg from public folder for logo, banner and contact images
-const logo = "/profile.jpg";
-const bannerImg = "/profile.jpg";
-const contactImg = "/profile.jpg";
+// Use absolute path for GitHub Pages
+const logo = "./profile.jpg";
+const bannerImg = "./profile.jpg";
+const contactImg = "./profile.jpg";
 
 export {
   logo,

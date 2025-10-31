@@ -1,15 +1,29 @@
-import React from 'react'
-import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
+import React, { useState } from 'react'
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { contactImg } from "../../assets/index";
 
 const ContactLeft = () => {
+  const [imageError, setImageError] = useState(false);
+  
+  const handleImageError = () => {
+    console.log("Contact image failed to load");
+    setImageError(true);
+  };
+
   return (
     <div className="w-full lgl:w-[35%] h-full bg-gradient-to-r from-[#1e2024] to-[#23272b] p-4 lgl:p-8 rounded-lg shadow-shadowOne flex flex-col gap-8 justify-center">
-      <img
-        className="w-full h-auto object-contain rounded-lg mb-2"
-        src={contactImg}
-        alt="contactImg"
-      />
+      {imageError ? (
+        <div className="w-full h-64 bg-gray-200 rounded-lg mb-2 flex items-center justify-center">
+          <span className="text-gray-500">Profile image not available</span>
+        </div>
+      ) : (
+        <img
+          className="w-full h-auto object-contain rounded-lg mb-2"
+          src={contactImg}
+          alt="contactImg"
+          onError={handleImageError}
+        />
+      )}
       <div className="flex flex-col gap-4">
         <h3 className="text-3xl font-bold text-white">Muhammad Alam</h3>
         <p className="text-lg font-normal text-gray-400">
@@ -32,7 +46,7 @@ const ContactLeft = () => {
             <FaFacebookF />
           </a>
           <a href="https://www.instagram.com/muhammadalam553/" target="_blank" rel="noopener noreferrer" className="bannerIcon">
-            <FaTwitter />
+            <FaInstagram />
           </a>
           <a href="https://www.linkedin.com/in/malam-seo" target="_blank" rel="noopener noreferrer" className="bannerIcon">
             <FaLinkedinIn />

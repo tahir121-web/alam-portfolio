@@ -1,3 +1,36 @@
+# Muhammad Alam's Portfolio
+
+## Overview
+
+This is a professional portfolio website for Muhammad Alam, a Content Marketing Strategist & SEO Specialist.
+
+## Features
+
+- Responsive design that works on all screen sizes
+- Professional styling that matches the portfolio's color scheme
+- Sections for showcasing skills, experience, and services
+- Contact form for potential clients
+
+## Deployment
+
+This project can be deployed with any standard React deployment process.
+
+### GitHub Pages Deployment
+
+This project includes specific configuration files for GitHub Pages deployment:
+
+- `package.json`: Contains homepage field and deployment scripts
+- `.gitignore`: Specifies files to ignore during deployment
+
+To deploy to GitHub Pages:
+1. Make sure you have a GitHub repository for this project
+2. Run `npm run deploy` to build and deploy the site
+3. Your portfolio will be available at https://[username].github.io/[repository-name]
+
+### Other Deployment Options
+
+This portfolio can also be deployed to other platforms like Vercel or Netlify using their standard React deployment processes.
+
 # Chatbot Integration with Gemini API
 
 ## Setup Instructions

@@ -8,11 +8,17 @@ import { navLinksdata } from '../../constants';
 
 const Navbar = () => {
   const [showMenu, setShowMenu]=useState(false)
+  
+  const handleLogoError = (e) => {
+    console.log("Logo image failed to load");
+    e.target.style.display = 'none';
+  };
+
   return (
     <div className="w-full h-24 sticky top-0 z-50 bg-bodyColor mx-auto flex justify-between items-center font-titleFont border-b-[1px] border-b-gray-600">
       <div>
         {/* Make the logo smaller and circular */}
-        <img src={logo} alt="logo" className="w-12 h-12 rounded-full object-cover" />
+        <img src={logo} alt="logo" className="w-12 h-12 rounded-full object-cover" onError={handleLogoError} />
       </div>
       <div>
         <ul className="hidden mdl:inline-flex items-center gap-6 lg:gap-10">
@@ -45,7 +51,7 @@ const Navbar = () => {
             <div className="flex flex-col gap-8 py-2 relative">
               <div>
                 {/* Keep the larger image in the mobile menu */}
-                <img className="w-32 rounded-full object-cover" src={logo} alt="logo" />
+                <img className="w-32 rounded-full object-cover" src={logo} alt="logo" onError={handleLogoError} />
                 <p className="text-sm text-gray-400 mt-2">
                   I help businesses and agencies amplify their digital presence and convert organic traffic into paying customers through expert Content Strategy and Search Engine Optimization (SEO).
                 </p>
