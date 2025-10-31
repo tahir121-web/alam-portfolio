@@ -8,6 +8,7 @@ import Navbar from "./components/navbar/Navbar";
 // import Projects from "./components/projects/Projects";
 import Resume from "./components/resume/Resume";
 import Testimonial from "./components/tesimonial/Testimonial";
+import ChatBot from "./components/ChatBot";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Footer />
         <FooterBottom />
       </div>
+      <ChatBot />
     </div>
   );
 }
