@@ -27,7 +27,7 @@ const ChatBot = () => {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
-  const [shouldShowChatBot, setShouldShowChatBot] = useState(true); // Always show chatbot, but disable functionality if API key is missing
+  // Remove unused state variables that were causing warnings
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
