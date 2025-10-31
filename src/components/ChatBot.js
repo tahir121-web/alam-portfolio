@@ -48,6 +48,14 @@ const ChatBot = () => {
     try {
       // Initialize Gemini AI with API key (you'll need to add your API key)
       const API_KEY = process.env.REACT_APP_GEMINI_API_KEY || 'YOUR_GEMINI_API_KEY_HERE';
+      
+      // Debug: Log the API key (first 5 characters only for security)
+      console.log('API Key (first 5 chars):', API_KEY.substring(0, 5));
+      
+      if (!API_KEY || API_KEY === 'YOUR_GEMINI_API_KEY_HERE') {
+        throw new Error('API key is missing or not properly configured');
+      }
+      
       const genAI = new GoogleGenerativeAI(API_KEY);
       const model = genAI.getGenerativeModel({ model: "gemini-pro" });
       
@@ -108,7 +116,7 @@ const ChatBot = () => {
       console.error("Error with Gemini API:", error);
       const errorMessage = {
         id: messages.length + 2,
-        text: "Sorry, I'm having trouble connecting. Please try again later.",
+        text: `Sorry, I'm having trouble connecting: ${error.message || 'Unknown error'}. Please try again later.`,
         sender: 'bot'
       };
       setMessages(prev => [...prev, errorMessage]);
