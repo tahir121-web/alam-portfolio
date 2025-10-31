@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,18 +46,66 @@ const ChatBot = () => {
     setIsLoading(true);
 
     try {
-      // Simulate API call to Gemini (you'll need to replace this with actual API integration)
-      // For now, we'll use a placeholder response
-      setTimeout(() => {
-        const botResponse = {
-          id: messages.length + 2,
-          text: "Thanks for your message! I'm here to help with any questions about Muhammad Tahir's digital marketing services. You can ask about SEO, content marketing, or his experience with RTEETECH and Awisee.com.",
-          sender: 'bot'
-        };
-        setMessages(prev => [...prev, botResponse]);
-        setIsLoading(false);
-      }, 1000);
+      // Initialize Gemini AI with API key (you'll need to add your API key)
+      const API_KEY = process.env.REACT_APP_GEMINI_API_KEY || 'YOUR_GEMINI_API_KEY_HERE';
+      const genAI = new GoogleGenerativeAI(API_KEY);
+      const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+      
+      // Prepare context for the AI
+      const context = `You are a professional digital marketing assistant for Muhammad Tahir, also known as TahirDevs. 
+      Muhammad Tahir is a Content Marketing Strategist & SEO Specialist with expertise in:
+      1. Content Strategy and Creation
+      2. SEO Optimization (technical SEO, keyword research)
+      3. Link Building
+      4. Digital Marketing
+      5. Analytics & Reporting using Google Analytics and Search Console
+      6. Experience working with premium websites like Forbes.com
+      7. Collaborations with RTEETECH and Awisee.com digital marketing agencies
+      8. Role as Founder & CEO of MA Digital Marketing Agency
+      
+      Please provide helpful, concise responses about Muhammad Tahir's services and expertise. 
+      Do not make up information that isn't provided above.
+      If asked about topics outside of digital marketing, politely redirect to your areas of expertise.
+      Keep responses professional and focused on how Muhammad Tahir can help businesses with their digital marketing needs.`;
+      
+      // Format conversation history for the model
+      const chatHistory = messages.map(msg => ({
+        role: msg.sender === 'user' ? 'user' : 'model',
+        parts: [{ text: msg.text }]
+      }));
+      
+      // Start chat session with history
+      const chat = model.startChat({
+        history: [
+          {
+            role: "user",
+            parts: [{ text: context }]
+          },
+          {
+            role: "model",
+            parts: [{ text: "Understood. I'm ready to assist as Muhammad Tahir's digital marketing assistant." }]
+          },
+          ...chatHistory
+        ],
+        generationConfig: {
+          maxOutputTokens: 1000,
+        },
+      });
+      
+      // Get response from Gemini
+      const result = await chat.sendMessage(inputValue);
+      const response = await result.response;
+      const text = response.text();
+      
+      const botResponse = {
+        id: messages.length + 2,
+        text: text,
+        sender: 'bot'
+      };
+      setMessages(prev => [...prev, botResponse]);
+      setIsLoading(false);
     } catch (error) {
+      console.error("Error with Gemini API:", error);
       const errorMessage = {
         id: messages.length + 2,
         text: "Sorry, I'm having trouble connecting. Please try again later.",
