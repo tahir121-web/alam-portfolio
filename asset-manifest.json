@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/alam-portfolio/static/css/main.05f9f743.css",
-    "main.js": "/alam-portfolio/static/js/main.fe59b43d.js",
+    "main.css": "/alam-portfolio/static/css/main.1a58641c.css",
+    "main.js": "/alam-portfolio/static/js/main.c468f51b.js",
     "static/media/testimonialOne.png": "/alam-portfolio/static/media/testimonialOne.c4706b2d1cadcb9f4daf.png",
     "static/media/projectThree.jpeg": "/alam-portfolio/static/media/projectThree.47442baa3158613330ab.jpeg",
     "static/media/testimonialTwo.png": "/alam-portfolio/static/media/testimonialTwo.c6df2773c486964035d9.png",
     "static/media/projectTwo.jpg": "/alam-portfolio/static/media/projectTwo.1fabe2c8c93632187ee6.jpg",
     "index.html": "/alam-portfolio/index.html",
-    "main.05f9f743.css.map": "/alam-portfolio/static/css/main.05f9f743.css.map",
-    "main.fe59b43d.js.map": "/alam-portfolio/static/js/main.fe59b43d.js.map"
+    "main.1a58641c.css.map": "/alam-portfolio/static/css/main.1a58641c.css.map",
+    "main.c468f51b.js.map": "/alam-portfolio/static/js/main.c468f51b.js.map"
   },
   "entrypoints": [
-    "static/css/main.05f9f743.css",
-    "static/js/main.fe59b43d.js"
+    "static/css/main.1a58641c.css",
+    "static/js/main.c468f51b.js"
   ]
 }
