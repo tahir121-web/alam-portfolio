@@ -1,6 +1,6 @@
 import React from 'react'
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaReact } from "react-icons/fa";
-import { SiTailwindcss, SiFigma, SiNextdotjs } from "react-icons/si";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { SiGooglesearchconsole, SiGoogleanalytics, SiWordpress, SiSemrush } from "react-icons/si";
 const Media = () => {
   return (
     <div className="flex flex-col xl:flex-row gap-6 lgl:gap-0 justify-between">
@@ -22,20 +22,20 @@ const Media = () => {
         </div>
         <div>
           <h2 className="text-base uppercase font-titleFont mb-4">
-            Best skills in
+            Expertise in
           </h2>
           <div className="flex gap-4">
             <span className="bannerIcon">
-              <FaReact />
+              <SiGooglesearchconsole />
             </span>
             <span className="bannerIcon">
-              <SiNextdotjs />
+              <SiGoogleanalytics />
             </span>
             <span className="bannerIcon">
-              <SiTailwindcss />
+              <SiWordpress />
             </span>
             <span className="bannerIcon">
-              <SiFigma />
+              <SiSemrush />
             </span>
           </div>
         </div>
